@@ -1,1 +1,26 @@
+# filename: .github/workflows/timer_test.yml
+# 測試用：接收 Apps Script 的呼叫並印出時間
+name: GAS Timer Test
+run-name: "GAS ${{ inputs.slot }}"
 
+on:
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: "預計時間"
+        required: false
+        default: "manual"
+
+permissions: {}
+
+jobs:
+  echo:
+    runs-on: ubuntu-latest
+    steps:
+      # 透過環境變數傳入，避免輸入內容被當成指令執行
+      - name: Print time
+        env:
+          SLOT: ${{ inputs.slot }}
+        run: |
+          echo "預計時間: $SLOT"
+          echo "GitHub 執行時間: $(TZ=Asia/Taipei date '+%Y-%m-%d %H:%M:%S')"
